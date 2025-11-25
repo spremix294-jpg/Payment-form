@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation / Payment Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .payment-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #555;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 100px;
+      text-align: center;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .amount-display {
+      font-size: 22px;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .pay-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .pay-btn:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<div class="payment-container">
+  <h1>Support Us</h1>
+  <h2>Your contribution matters!</h2>
+
+  <label for="amount">Enter Amount ($): </label><br>
+  <input type="number" id="amount" value="50" min="1"><br>
+
+  <div class="amount-display">Total: $<span id="displayAmount">50</span></div>
+
+  <button class="pay-btn" onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+  const amountInput = document.getElementById('amount');
+  const displayAmount = document.getElementById('displayAmount');
+
+  // Update displayed total when user changes amount
+  amountInput.addEventListener('input', () => {
+    const val = parseFloat(amountInput.value);
+    displayAmount.textContent = isNaN(val) || val <= 0 ? '0' : val.toFixed(2);
+  });
+
+  function payNow() {
+    const amount = parseFloat(amountInput.value);
+    if(isNaN(amount) || amount <= 0){
+      alert("Please enter a valid amount.");
+      return;
+    }
+
+    // Your ABA PayWay base link
+    const baseLink = "https://pay.ababank.com/oRF8/4z2l9mia";
+
+    // If ABA PayWay supports passing amount via query parameter
+    const paymentLink = `${baseLink}?amount=${amount}`;
+
+    // Redirect to ABA PayWay
+    window.location.href = paymentLink;
+  }
+</script>
+
+</body>
+</html>
